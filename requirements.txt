@@ -1,0 +1,10 @@
+ccxt
+pandas
+web3
+jupyter
+python-dotenv
+plotly
+scipy
+tweepy
+nltk
+pysyncon

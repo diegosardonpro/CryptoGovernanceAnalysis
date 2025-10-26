@@ -1,0 +1,101 @@
+{
+  "projectName": "CryptoAnalysisTradingBot",
+  "version": "1.0.0",
+  "description": "Un proyecto para analizar datos on-chain y desarrollar un bot de trading, con un enfoque en la medición del impacto de la gobernanza.",
+  "structure": [
+    {
+      "name": "data",
+      "type": "directory",
+      "description": "Contiene todos los datos del proyecto, separados en datos brutos e inmutables y datos procesados.",
+      "responsible_agent": "Data Engineer",
+      "children": [
+        {
+          "name": "raw",
+          "type": "directory",
+          "description": "Datos brutos descargados de las fuentes originales. Esta carpeta debe ser tratada como inmutable."
+        },
+        {
+          "name": "processed",
+          "type": "directory",
+          "description": "Datos limpios, transformados y enriquecidos, listos para el análisis."
+        }
+      ]
+    },
+    {
+      "name": "notebooks",
+      "type": "directory",
+      "description": "Cuadernos de Jupyter para análisis exploratorio de datos (EDA), visualización y prototipado de modelos.",
+      "responsible_agent": "Quant Analyst"
+    },
+    {
+      "name": "src",
+      "type": "directory",
+      "description": "Código fuente principal de la aplicación, organizado por módulos de funcionalidad.",
+      "responsible_agent": "Multiple",
+      "children": [
+        {
+          "name": "connectors",
+          "type": "directory",
+          "description": "Módulo para conectarse a fuentes de datos externas (APIs de exchanges, nodos de blockchain).",
+          "responsible_agent": "Data Engineer"
+        },
+        {
+          "name": "analysis",
+          "type": "directory",
+          "description": "Módulo para funciones de análisis de datos, cálculo de indicadores y generación de señales.",
+          "responsible_agent": "Quant Analyst"
+        },
+        {
+          "name": "trading_bot",
+          "type": "directory",
+          "description": "Módulo que contiene la lógica principal del bot de trading, incluyendo estrategias y gestión de riesgo.",
+          "responsible_agent": "Trading Systems Developer"
+        },
+        {
+          "name": "utils",
+          "type": "directory",
+          "description": "Funciones de utilidad compartidas a través de todo el proyecto (ej. logging, manejo de errores)."
+        }
+      ]
+    },
+    {
+      "name": "config",
+      "type": "directory",
+      "description": "Archivos de configuración, incluyendo parámetros de estrategias y gestión de secretos (API keys).",
+      "responsible_agent": "Trading Systems Developer",
+      "children": [
+        {
+            "name": "config.ini",
+            "type": "file",
+            "description": "Archivo para almacenar configuraciones y parámetros, excluyendo secretos."
+        },
+        {
+            "name": ".env",
+            "type": "file",
+            "description": "Archivo para almacenar secretos y API keys. Debe estar en .gitignore."
+        }
+      ]
+    },
+    {
+      "name": "main.py",
+      "type": "file",
+      "description": "Punto de entrada principal para ejecutar la aplicación o el bot.",
+      "responsible_agent": "Trading Systems Developer"
+    },
+    {
+      "name": "requirements.txt",
+      "type": "file",
+      "description": "Lista de dependencias de Python para el proyecto."
+    },
+    {
+        "name": "AGILE_FRAMEWORK.md",
+        "type": "file",
+        "description": "Documentación del marco de trabajo ágil y la estructura de agentes."
+    },
+    {
+        "name": "Metodologia_Gobernanza.md",
+        "type": "file",
+        "description": "Informe de investigación sobre la metodología para medir el impacto de la gobernanza."
+    }
+  ]
+}
